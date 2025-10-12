@@ -381,7 +381,7 @@ export default function App() {
                   {
                     title: "Full Stack Developer Intern",
                     company: "Lit Amor",
-                    period: "July 2025 - Present",
+                    period: "July 2025 - September 2025",
                     desc: "Team lead for building core features of an upcoming dating-based social media platform"
                   }
                   // {
