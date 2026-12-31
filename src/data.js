@@ -50,11 +50,11 @@ export const projects = [
     link: ["source", "https://github.com/Kishalay15/notes/tree/HEAD/legacy-web"],
   },
   {
-    name: "Blogging Application",
-    kind: "Blog platform",
-    text: "View posts, make an account, create blogs and comment on other people's blogs.",
-    tech: ["Spring Boot", "React"],
-    link: ["source", "https://github.com/Kishalay15/spring-boot-blog"],
+    name: "PatchLeaf",
+    kind: "Local editor for Typst and LaTeX documents",
+    text: "Click anything on the rendered page and patch the source: text, links, images and lines. Each edit is compiled first, so one that breaks the document never touches your file, and saves are atomic with a backup and undo. Ships as a single Rust binary for Linux and Windows.",
+    tech: ["Rust", "Typst", "LaTeX", "HTML"],
+    link: ["source", "https://github.com/Kishalay15/PatchLeaf"],
   },
 ];
 

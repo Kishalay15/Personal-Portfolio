@@ -1,11 +1,11 @@
 @import "tailwindcss";
 @import "@fontsource-variable/jetbrains-mono";
 
-/* Gruvbox palette, same hexes as the GitHub profile SVGs. */
+/* Gruvbox, as in the GitHub profile. Light: cream background, green and grey darkened to keep 4.5:1. */
 :root {
   color-scheme: light;
-  --bg: #ffffff; --fg: #3c3836; --bright: #282828; --muted: #7c6f64; --line: #d5c4a1;
-  --green: #427b58; --orange: #af3a03; --yellow: #b57614; --red: #9d0006; --lime: #79740e; --blue: #076678;
+  --bg: #f2e5bc; --fg: #3c3836; --bright: #282828; --muted: #665c54; --line: #bdae93;
+  --green: #39704f; --orange: #af3a03; --yellow: #b57614; --red: #9d0006; --lime: #79740e; --blue: #076678;
 }
 :root.dark {
   color-scheme: dark;
