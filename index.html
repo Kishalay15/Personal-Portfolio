@@ -2,11 +2,19 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/fullstack_dev_logo.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Personal Portfolio</title>
+    <meta name="description" content="Kishalay Lahiri, full-stack developer in India. PostgreSQL optimization and backend architecture." />
+    <link rel="icon" type="image/svg+xml" href="/fullstack_dev_logo.svg" />
+    <title>Kishalay Lahiri | Portfolio</title>
+    <script>
+      // Runs before first paint so the page never flashes the wrong theme.
+      let saved;
+      try { saved = localStorage.getItem("theme-choice"); } catch {}
+      document.documentElement.classList.toggle("dark", saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches);
+    </script>
   </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
+  </body>
 </html>

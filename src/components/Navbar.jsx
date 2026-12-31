@@ -1,111 +1,49 @@
-import React, { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import ThemeToggle from "./ThemeToggle";
-import { scrollToSection } from "../utils/helper";
+import { nav, resume } from "../data";
 
-export default function Navbar() {
-    const [isOpen, setIsOpen] = useState(false);
-    const [scrollProgress, setScrollProgress] = useState(0);
+const Navbar = () => {
+  const [open, setOpen] = useState(false);
+  const menuButton = useRef(null);
 
-    useEffect(() => {
-        const handleScroll = () => {
-            const totalScroll = document.documentElement.scrollHeight - window.innerHeight;
-            const currentScroll = window.scrollY;
-            const progress = (currentScroll / totalScroll) * 100;
-            setScrollProgress(progress);
-        };
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key !== "Escape" || !document.querySelector("#menu")) return;
+      setOpen(false);
+      menuButton.current.focus();
+    };
+    addEventListener("keydown", onKey);
+    return () => removeEventListener("keydown", onKey);
+  }, []);
 
-        window.addEventListener('scroll', handleScroll);
-        return () => window.removeEventListener('scroll', handleScroll);
-    }, []);
+  const links = (className) => [
+    ...nav.map(([id, label]) => (
+      <a key={id} href={`#${id}`} onClick={() => setOpen(false)} className={className}>{label}</a>
+    )),
+    <a key="resume" href={resume} download="Kishalay_Lahiri_Resume.pdf" onClick={() => setOpen(false)} className={className}>resume</a>,
+  ];
 
-    const links = [
-        { name: "Home", href: "#home" },
-        { name: "About", href: "#about" },
-        { name: "Projects", href: "#projects" },
-        { name: "Skills", href: "#skills" },
-        { name: "Experience & Education", href: "#experience" },
-        { name: "Contact", href: "#contact" },
-        { name: "Resume", href: "/My_main_Resume.pdf", download: true },
-    ];
+  return (
+    <header className="sticky top-0 z-10 border-b border-line bg-bg">
+      <nav className="mx-auto flex h-16 max-w-4xl items-center justify-between gap-3 px-4">
+        <a href="#home" className="no-underline" aria-label="Kishalay Lahiri, back to top">
+          <span className="text-green">kishalay</span> <span className="text-muted">~/</span>
+        </a>
+        <div className="hidden gap-4 text-sm md:flex">{links("no-underline")}</div>
+        <div className="flex gap-2">
+          <ThemeToggle />
+          <button ref={menuButton} type="button" className="btn md:hidden" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}>
+            {open ? "close" : "menu"}
+          </button>
+        </div>
+      </nav>
+      {open && (
+        <div id="menu" className="flex max-h-[calc(100dvh-4rem)] flex-col overflow-y-auto border-t border-line px-4 pb-2 md:hidden">
+          {links("flex min-h-11 items-center no-underline")}
+        </div>
+      )}
+    </header>
+  );
+};
 
-    // const scrollToSection = (e, href) => {
-    //     if (href.startsWith('#')) {
-    //         e.preventDefault();
-    //         const element = document.querySelector(href);
-    //         if (element) {
-    //             window.scrollTo({
-    //                 top: element.offsetTop - 64,
-    //                 behavior: 'smooth'
-    //             });
-    //         }
-    //         if (isOpen) setIsOpen(false);
-    //     }
-    // };
-
-    return (
-        <nav className="fixed top-0 left-0 w-full bg-white dark:bg-gray-900 text-[#111827] dark:text-white shadow-md z-50">
-            <div className="max-w-7xl mx-auto px-4 flex justify-between items-center h-16">
-                <div className="text-2xl font-bold text-[#111827] dark:text-white">Kishalay Lahiri</div>
-                <div className="hidden md:flex items-center gap-8">
-                    {links.map((link, idx) => (
-                        <a
-                            key={idx}
-                            href={link.href}
-                            download={link.download}
-                            className={`font-medium transition-colors ${link.name === "Resume"
-                                ? "bg-green-600 text-white px-4 py-2 rounded-md hover:bg-green-700"
-                                : "text-[#111827] dark:text-white hover:text-blue-500"
-                                }`}
-                            onClick={(e) => link.download ? null : scrollToSection(e, link.href)}
-                        >
-                            {link.name}
-                        </a>
-                    ))}
-                    <ThemeToggle />
-                </div>
-                <div className="md:hidden flex items-center gap-4">
-                    <ThemeToggle />
-                    <button
-                        className="p-2 rounded-md text-[#111827] dark:text-white hover:text-blue-500"
-                        onClick={() => setIsOpen(!isOpen)}
-                    >
-                        {isOpen ? <X size={28} /> : <Menu size={28} />}
-                    </button>
-                </div>
-            </div>
-            <AnimatePresence>
-                {isOpen && (
-                    <motion.div
-                        initial={{ height: 0 }}
-                        animate={{ height: "auto" }}
-                        exit={{ height: 0 }}
-                        className="md:hidden bg-white dark:bg-gray-900 text-[#111827] dark:text-white overflow-hidden"
-                    >
-                        <div className="flex flex-col gap-4 py-4 px-4">
-                            {links.map((link, idx) => (
-                                <a
-                                    key={idx}
-                                    href={link.href}
-                                    download={link.download}
-                                    className={`font-medium transition-colors ${link.name === "Resume"
-                                        ? "bg-green-600 text-white px-4 py-2 rounded-md hover:bg-green-700"
-                                        : "text-[#111827] dark:text-white hover:text-blue-500"
-                                        }`}
-                                    onClick={(e) => link.download ? null : scrollToSection(e, link.href)}
-                                >
-                                    {link.name}
-                                </a>
-                            ))}
-                        </div>
-                    </motion.div>
-                )}
-            </AnimatePresence>
-            <div
-                className="h-1 bg-blue-500"
-                style={{ width: `${scrollProgress}%` }}
-            ></div>
-        </nav>
-    );
-}
+export default Navbar;
