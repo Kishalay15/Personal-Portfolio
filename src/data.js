@@ -2,14 +2,7 @@
 export const resume = "/My_main_Resume.pdf";
 export const email = "kishalaylahiri@gmail.com";
 
-export const nav = [
-  ["about", "about"],
-  ["experience", "experience"],
-  ["projects", "projects"],
-  ["stack", "stack"],
-  ["education", "education"],
-  ["contact", "contact"],
-];
+export const nav = ["about", "experience", "projects", "stack", "education", "contact"];
 
 export const socials = [
   { name: "GitHub", icon: "Git", href: "https://github.com/Kishalay15" },
@@ -54,7 +47,7 @@ export const projects = [
     kind: "Note-taking app",
     text: "Lightweight, responsive notes stored in localStorage, with markdown and rich text writing. Can be installed as an application.",
     tech: ["React", "TypeScript"],
-    link: ["try it", "https://notes-self-one.vercel.app/"],
+    link: ["source", "https://github.com/Kishalay15/notes/tree/HEAD/legacy-web"],
   },
   {
     name: "Blogging Application",

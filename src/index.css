@@ -6,15 +6,11 @@
   color-scheme: light;
   --bg: #ffffff; --fg: #3c3836; --bright: #282828; --muted: #7c6f64; --line: #d5c4a1;
   --green: #427b58; --orange: #af3a03; --yellow: #b57614; --red: #9d0006; --lime: #79740e; --blue: #076678;
-  --art-trees: #3c3836; --art-near: #928374; --art-far: #bdae93; --art-star: #bdae93;
-  --art-cloud: #ebdbb2; --art-sun: #fabd2f; --art-sun-mid: #fe8019; --art-sun-low: #d65d0e;
 }
 :root.dark {
   color-scheme: dark;
   --bg: #0d1117; --fg: #ebdbb2; --bright: #fbf1c7; --muted: #a89984; --line: #3c3836;
   --green: #8ec07c; --orange: #fe8019; --yellow: #fabd2f; --red: #fb4934; --lime: #b8bb26; --blue: #83a598;
-  --art-trees: #3c3836; --art-near: #504945; --art-far: #665c54; --art-star: #a89984;
-  --art-cloud: #fbf1c7; --art-sun: #fabd2f; --art-sun-mid: #fe8019; --art-sun-low: #fb4934;
 }
 
 @theme inline {
@@ -38,6 +34,23 @@
 }
 
 @keyframes blink { 50% { opacity: 0; } }
+
+.sunset-dark, :root.dark .sunset-light { display: none; }
+:root.dark .sunset-dark { display: inline; }
+
+/* Scroll reveal. Children move, not the section, so anchor jumps land correctly. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    main > section:not(#home) { view-timeline: --section; }
+    main > section:not(#home) > * {
+      animation: rise linear both;
+      animation-timeline: --section;
+      animation-range: entry 0px entry 160px;
+    }
+  }
+}
+
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

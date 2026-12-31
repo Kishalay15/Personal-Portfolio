@@ -17,8 +17,8 @@ const Navbar = () => {
   }, []);
 
   const links = (className) => [
-    ...nav.map(([id, label]) => (
-      <a key={id} href={`#${id}`} onClick={() => setOpen(false)} className={className}>{label}</a>
+    ...nav.map((id) => (
+      <a key={id} href={`#${id}`} onClick={() => setOpen(false)} className={className}>{id}</a>
     )),
     <a key="resume" href={resume} download="Kishalay_Lahiri_Resume.pdf" onClick={() => setOpen(false)} className={className}>resume</a>,
   ];
@@ -26,7 +26,7 @@ const Navbar = () => {
   return (
     <header className="sticky top-0 z-10 border-b border-line bg-bg">
       <nav className="mx-auto flex h-16 max-w-4xl items-center justify-between gap-3 px-4">
-        <a href="#home" className="no-underline" aria-label="Kishalay Lahiri, back to top">
+        <a href="#home" onClick={() => setOpen(false)} className="no-underline" aria-label="Kishalay Lahiri, back to top">
           <span className="text-green">kishalay</span> <span className="text-muted">~/</span>
         </a>
         <div className="hidden gap-4 text-sm md:flex">{links("no-underline")}</div>

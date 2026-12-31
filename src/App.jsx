@@ -1,6 +1,7 @@
 import Navbar from "./components/Navbar";
 import Pixel from "./components/Pixel";
-import { icons, sunset } from "./assets/pixel";
+import Sunset from "./components/Sunset";
+import { icons } from "./assets/pixel";
 import { activities, alsoUsing, education, email, experience, projects, resume, socials, stack } from "./data";
 
 const Prompt = ({ children }) => (
@@ -43,7 +44,7 @@ const App = () => (
             ))}
           </ul>
         </div>
-        <Pixel art={sunset} className="w-full" />
+        <Sunset />
       </section>
 
       <Section id="about" label="About" command="cat about.md">
@@ -74,7 +75,7 @@ const App = () => (
         <ul className="grid gap-4 md:grid-cols-2">
           {projects.map(({ name, kind, text, tech, link }) => (
             <li key={name} className="border border-line p-4 md:first:col-span-2">
-              <h3 className="text-lg">{name}</h3>
+              <h3 className="text-lg text-orange">{name}</h3>
               <p className="text-sm text-muted">{kind}</p>
               <p className="mt-3 max-w-[70ch]">{text}</p>
               <p className="mt-3 text-sm text-green">{tech.join(", ")}</p>
