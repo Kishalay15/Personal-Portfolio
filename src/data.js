@@ -15,13 +15,23 @@ export const socials = [
 
 export const experience = [
   {
+    role: "AI Native Software Engineer",
+    org: "Accenture",
+    when: "Jul 2026 – Present",
+    points: [
+      "Worked across the Java backend stack: Spring Core, Spring Boot and Maven, along with Spring AI and an introduction to LangChain.",
+      "Deployed Spring applications on AWS through Elastic Beanstalk, working with S3, EC2 and CloudWatch.",
+      "Used CI/CD pipelines and learnt the intricacies of building a real-world application.",
+    ],
+  },
+  {
     role: "Full Stack Developer Intern",
     org: "Lit Amor",
     when: "Jul 2025 – Sep 2025",
     points: [
-      "Team lead for building core features of an upcoming dating-based social media platform.",
-      "Implemented the XP earning metrics and logic for single users, and developed the chat feature.",
-      "Integrated the features built by my team and co-workers into the combined main app.",
+      "Led the team building core features of an upcoming dating-based social media platform.",
+      "Built the XP points system for single users, from earning metrics to logic, and developed the chat feature.",
+      "Integrated features from my team and co-workers into the app's combined core experience.",
     ],
   },
   {
@@ -29,8 +39,8 @@ export const experience = [
     org: "GirlScript",
     when: "May 2024 – Aug 2024",
     points: [
-      "Learned from real-world experience using HTML, CSS and JavaScript.",
-      "Integrated third-party APIs for data exchange between the frontend and back-end systems.",
+      "Gained hands-on, real-world experience building with HTML, CSS and JavaScript.",
+      "Integrated third-party APIs to connect the frontend with back-end systems.",
     ],
   },
 ];
