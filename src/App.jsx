@@ -29,7 +29,6 @@ const App = () => (
             Kishalay Lahiri<span className="cursor" aria-hidden="true" />
           </h1>
           <p className="mt-3">Full-stack developer · India</p>
-          <p className="text-sm text-muted">PostgreSQL optimization &amp; backend architecture</p>
           <div className="mt-6 flex flex-wrap gap-3">
             <a className="btn" href="#projects">view projects</a>
             <a className="btn" href={resume} download="Kishalay_Lahiri_Resume.pdf">download resume</a>
@@ -50,8 +49,7 @@ const App = () => (
       <Section id="about" label="About" command="cat about.md">
         <div className="flex flex-col-reverse items-start gap-6 sm:flex-row sm:justify-between">
           <p className="max-w-[60ch]">
-            I&apos;m a B.Tech computer science student with a strong passion for web and backend development and expertise in Java.
-            I&apos;m looking for opportunities to contribute to innovative projects and improve user experiences.
+            I&apos;m a computer science graduate (B.Tech, 2026) with a strong passion for web and backend development and expertise in Java.
           </p>
           <img src="/photo.jpg" alt="Kishalay Lahiri" width="160" height="160" loading="lazy" className="size-40 shrink-0 border border-line object-cover" />
         </div>
