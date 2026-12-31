@@ -1,5 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="6" fill="#0d1117"/>
-  <path d="M5 7h5l7 9-7 9H5l7-9z" fill="#fe8019"/>
-  <path d="M18 21h10v4H18z" fill="#fabd2f"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 26 26">
+  <!-- Darker shades on light tab bars, where the bright yellow fades out. -->
+  <style>.a{fill:#fe8019}.b{fill:#fabd2f}@media (prefers-color-scheme: light){.a{fill:#af3a03}.b{fill:#b57614}}</style>
+  <path class="a" d="M1 3h6l8 10-8 10H1l8-10z"/>
+  <path class="b" d="M15 18h11v5H15z"/>
 </svg>
